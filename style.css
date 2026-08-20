@@ -1,0 +1,481 @@
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary-color: #0d9488;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --accent-gold: #f59e0b;
+    --pdf-color: #ef4444;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    padding: 20px 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-icon {
+    background: var(--accent-gold);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4);
+}
+
+.app-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.app-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.btn-theme-toggle {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+}
+
+.btn-theme-toggle:hover {
+    background-color: var(--border-color);
+}
+
+/* Card */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* Kartu PLN ID */
+.pln-card {
+    border-left: 5px solid var(--accent-gold);
+}
+
+.pln-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pln-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.pln-info h3 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.pln-owner {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.pln-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+.btn-outline:hover {
+    background-color: var(--border-color);
+}
+
+/* Status Card & Quote Box */
+.status-card {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fff;
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.status-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.status-card h2 {
+    color: var(--accent-gold);
+    font-size: 2.2rem;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.status-card p {
+    color: #cbd5e1;
+    font-size: 1rem;
+}
+
+.main-quote-box {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.quote-icon {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+}
+
+/* Grid Layout */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .main-grid {
+        grid-template-columns: 3fr 2fr;
+    }
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-color);
+}
+
+input, select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-secondary { background-color: var(--secondary-color); color: white; }
+.btn-danger-solid { background-color: #dc2626; color: white; }
+.btn-danger-solid:hover { background-color: #b91c1c; }
+.btn-danger-outline { background: transparent; border: 1px solid #fca5a5; color: #dc2626; width: auto; }
+.btn-danger-outline:hover { background-color: #fef2f2; }
+.btn-success-outline { background: transparent; border: 1px solid #6ee7b7; color: #059669; width: auto; }
+.btn-success-outline:hover { background-color: #ecfdf5; }
+.btn-sm { padding: 6px 12px; font-size: 0.85rem; width: auto; }
+.btn-pdf { background-color: var(--pdf-color); color: white; font-size: 1rem; padding: 12px; width: 100%; }
+.btn-pdf:hover { background-color: #dc2626; }
+
+/* Member List */
+.inline-form { display: flex; gap: 8px; margin-bottom: 15px; }
+.inline-form input { flex: 1; }
+.inline-form button { width: auto; }
+
+.member-list {
+    list-style: none;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.member-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.member-item:last-child { border-bottom: none; }
+.member-item.active { background-color: rgba(37, 99, 235, 0.1); font-weight: bold; color: var(--primary-color); }
+
+.member-actions { display: flex; gap: 4px; }
+.btn-icon {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-icon:hover { background: var(--border-color); }
+
+.help-text { color: var(--text-muted); font-size: 0.8rem; }
+
+/* Table & Baris Pemisah Bulan */
+.card-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+.history-actions { display: flex; gap: 8px; }
+.table-responsive { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.data-table th, .data-table td { padding: 12px; border-bottom: 1px solid var(--border-color); }
+.data-table th { background-color: var(--bg-color); color: var(--text-muted); font-weight: 600; }
+.data-table tr:hover { background-color: var(--bg-color); }
+
+.month-row td {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 12px;
+}
+
+/* Modal UI Umum */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(15, 23, 42, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+/* POP-UP MODAL KONFIRMASI & EDIT */
+.confirm-modal-content {
+    text-align: center;
+    max-width: 380px;
+    padding: 25px;
+}
+
+.confirm-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.text-danger { color: #ef4444; }
+.text-primary { color: #2563eb; }
+
+.confirm-modal-content h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.confirm-modal-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Area Cetak PDF (Selalu Putih) */
+.receipt-box {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1;
+    padding: 15px;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 15px auto;
+    font-size: 0.85rem;
+}
+
+.receipt-header { text-align: center; }
+.receipt-header h3 { font-size: 1rem; color: #1e293b; font-weight: 800; }
+.dashed-line { border-top: 1px dashed #94a3b8; margin: 10px 0; }
+.receipt-row { display: flex; justify-content: space-between; padding: 3px 0; }
+
+.pln-highlight {
+    background-color: #fef3c7;
+    border: 1px solid #fde68a;
+    padding: 5px 8px;
+    border-radius: 4px;
+    color: #92400e;
+    margin-bottom: 4px;
+}
+
+.token-highlight {
+    background-color: #e0f2fe;
+    border: 1px solid #bae6fd;
+    padding: 5px 8px;
+    border-radius: 4px;
+    color: #0369a1;
+    margin-bottom: 6px;
+}
+
+.highlight-next {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 6px 8px;
+    border-radius: 4px;
+    color: #166534;
+    margin-top: 5px;
+}
+
+.section-title { margin-bottom: 6px; font-size: 0.8rem; color: #334155; }
+.receipt-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+.receipt-table th, .receipt-table td { padding: 4px 6px; border: 1px solid #cbd5e1; text-align: left; }
+.receipt-table th { background-color: #f1f5f9; color: #334155; }
+
+.receipt-month-row td {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    font-weight: bold;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+/* Quote Box di PDF Download */
+.receipt-quote-box {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background-color: #f8fafc;
+    border-left: 3px solid #2563eb;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: #475569;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.receipt-footer { text-align: center; margin-top: 10px; font-size: 0.7rem; color: #64748b; }
+.modal-actions { display: flex; justify-content: center; }

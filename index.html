@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Giliran Listrik Kost</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf untuk download bukti -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="header-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <h1>Giliran Listrik Kost</h1>
+                    <p>Pencatatan Giliran & Bukti Pengisian Listrik</p>
+                </div>
+            </div>
+            <!-- Toggle Dark Mode -->
+            <button id="btnDarkModeToggle" class="btn-theme-toggle" title="Ubah Mode Tampilan">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Kartu Nomor ID Pelanggan PLN -->
+        <section class="card pln-card">
+            <div class="pln-info">
+                <div>
+                    <span class="pln-label"><i class="fa-solid fa-id-card"></i> NO. ID PELANGGAN PLN KOST</span>
+                    <h3 id="displayPlnId">--</h3>
+                    <p class="pln-owner"><i class="fa-solid fa-user-check"></i> Pemilik ID: <strong>Ade Purkon</strong></p>
+                </div>
+                <div class="pln-actions">
+                    <button id="btnCopyPln" class="btn btn-secondary btn-sm" title="Salin ID PLN">
+                        <i class="fa-regular fa-copy"></i> Salin ID
+                    </button>
+                    <button id="btnEditPln" class="btn btn-outline btn-sm" title="Edit ID PLN">
+                        <i class="fa-solid fa-pen"></i> Edit ID
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status Card: Penghuni Yang Dapat Giliran & Quote -->
+        <section class="card status-card">
+            <div class="status-badge">
+                <i class="fa-solid fa-user-clock"></i> PENGHUNI YANG DAPAT GILIRAN
+            </div>
+            <h2 id="currentPayer">--</h2>
+            <p id="nextPayerText">Giliran Berikutnya: <strong id="nextPayer">--</strong></p>
+            
+            <div class="main-quote-box">
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <span id="mainQuoteText">"Kebersamaan dan disiplin membuat suasana kost tetap hangat dan terang."</span>
+            </div>
+        </section>
+
+        <div class="main-grid">
+            <!-- Form Input: Penghuni Yang Udah Isi Giliran -->
+            <section class="card form-card">
+                <h2><i class="fa-solid fa-square-check"></i> Form Penghuni Yang Udah Isi Giliran</h2>
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label for="payerName">Nama Isi (Penghuni)</label>
+                        <select id="payerName" required>
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payDate">Tanggal Isi Listrik</label>
+                        <input type="date" id="payDate" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan & Buat Bukti Giliran
+                    </button>
+                </form>
+            </section>
+
+            <!-- Pengaturan Urutan Giliran -->
+            <section class="card settings-card">
+                <h2><i class="fa-solid fa-list-ol"></i> Kelola Urutan Giliran</h2>
+                <form id="addMemberForm" class="inline-form">
+                    <input type="text" id="newMemberName" placeholder="Nama Penghuni / Kamar" required>
+                    <button type="submit" class="btn btn-secondary">
+                        <i class="fa-solid fa-plus"></i> Tambah
+                    </button>
+                </form>
+
+                <ul id="memberList" class="member-list">
+                    <!-- Populated via JS -->
+                </ul>
+                <small class="help-text"><i class="fa-solid fa-info-circle"></i> Gunakan tombol panah untuk atur posisi, atau tombol tukar untuk Swap Turn.</small>
+            </section>
+        </div>
+
+        <!-- Tabel Riwayat dengan Baris Pemisah Bulan -->
+        <section class="card history-card">
+            <div class="card-header-flex">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pengisian Listrik Kost</h2>
+                <div class="history-actions">
+                    <button id="btnExportCSV" class="btn btn-success-outline btn-sm">
+                        <i class="fa-solid fa-file-excel"></i> Export Excel (CSV)
+                    </button>
+                    <button id="btnClearHistory" class="btn btn-danger-outline btn-sm">
+                        <i class="fa-solid fa-trash"></i> Hapus Riwayat
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Urutan</th>
+                            <th>Tanggal Isi Listrik</th>
+                            <th>Nama Isi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- Populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Struk / Bukti Giliran Download -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            
+            <div id="receiptPrintArea" class="receipt-box">
+                <div class="receipt-header">
+                    <h3> BUKTI GILIRAN LISTRIK </h3>
+                    <div class="dashed-line"></div>
+                </div>
+
+                <div class="receipt-body">
+                    <!-- ID Pelanggan PLN & Nama Pemilik -->
+                    <div class="receipt-row pln-highlight">
+                        <span>ID PLN:</span>
+                        <strong><span id="recPlnId">-</span> (a.n Ade Purkon)</strong>
+                    </div>
+
+                    <!-- Nomor Token Listrik -->
+                    <div class="receipt-row token-highlight">
+                        <span>No. Token Listrik:</span>
+                        <strong id="recTokenNum">32117662554</strong>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span>Tanggal Isi:</span>
+                        <strong id="recDate">-</strong>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span>Nama Isi:</span>
+                        <strong id="recPayer">-</strong>
+                    </div>
+
+                    <div class="receipt-row highlight-next">
+                        <span>Giliran Berikutnya:</span>
+                        <strong id="recNextPayer">-</strong>
+                    </div>
+
+                    <div class="dashed-line"></div>
+
+                    <div class="history-download-section">
+                        <p class="section-title"><strong>Daftar Yang Sudah Isi:</strong></p>
+                        <table class="receipt-table">
+                            <thead>
+                                <tr>
+                                    <th width="15%">No</th>
+                                    <th width="40%">Tanggal</th>
+                                    <th width="45%">Nama</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recHistoryTableBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bagian Kata-Kata / Quote Mutiara di Dalam Struk PDF -->
+                <div class="receipt-quote-box">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p id="recQuoteText">"Terima kasih telah mengisi listrik tepat waktu! Listrik terang, pikiran tenang."</p>
+                </div>
+
+                <div class="receipt-footer">
+                    <small id="recTimestamp">Printed: --</small>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btnDownloadPDF" class="btn btn-pdf">
+                    <i class="fa-solid fa-download"></i> Download Bukti Giliran (PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Konfirmasi Hapus -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content confirm-modal-content">
+            <div class="confirm-icon text-danger">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirmTitle">Konfirmasi Hapus</h3>
+            <p id="confirmMessage">Apakah Anda yakin ingin menghapus data ini?</p>
+            <div class="confirm-actions">
+                <button id="btnCancelConfirm" class="btn btn-outline btn-sm">Batal</button>
+                <button id="btnExecuteConfirm" class="btn btn-danger-solid btn-sm">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Edit ID PLN -->
+    <div id="editPlnModal" class="modal">
+        <div class="modal-content confirm-modal-content">
+            <div class="confirm-icon text-primary">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </div>
+            <h3>Edit Nomor ID Pelanggan PLN</h3>
+            <div class="form-group" style="margin-top: 15px;">
+                <input type="text" id="inputPlnId" placeholder="Masukkan ID PLN Baru">
+            </div>
+            <div class="confirm-actions">
+                <button id="btnCancelEditPln" class="btn btn-outline btn-sm">Batal</button>
+                <button id="btnSaveEditPln" class="btn btn-primary btn-sm">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
