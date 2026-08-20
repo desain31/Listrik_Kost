@@ -1,11 +1,5 @@
-// Daftar Quote Mutiara Seputar Kebersamaan Kost & Terang Listrik
-const quotesList = [
-    '"Kebersamaan dan disiplin membuat suasana kost tetap hangat dan terang."',
-    '"Listrik terang, pikiran tenang, belajar pun makin fokus."',
-    '"Tepat waktu mengisi giliran, bukti kepedulian antar penghuni kost."',
-    '"Listrik secukupnya, kebersamaan selamanya."',
-    '"Satu token diisi, terang dirasakan bersama."'
-];
+// Quote Tetap / Statis untuk Aplikasi & PDF Download
+const fixedQuote = '"Tepat waktu mengisi giliran, bukti kepedulian antar penghuni kost."';
 
 // State Management
 let members = JSON.parse(localStorage.getItem('lk_members')) || ['Penghuni 1', 'Penghuni 2', 'Penghuni 3', 'Penghuni 4'];
@@ -60,16 +54,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('payDate').valueAsDate = new Date();
     applyTheme();
     renderPlnId();
-    getRandomQuote();
+    applyFixedQuote();
     renderUI();
 });
 
-// Pilih Quote Acak
-function getRandomQuote() {
-    const randomIndex = Math.floor(Math.random() * quotesList.length);
-    const selectedQuote = quotesList[randomIndex];
-    if (mainQuoteText) mainQuoteText.textContent = selectedQuote;
-    if (recQuoteText) recQuoteText.textContent = selectedQuote;
+// Pasang Quote Tetap ke Tampilan Utama & Modal PDF
+function applyFixedQuote() {
+    if (mainQuoteText) mainQuoteText.textContent = fixedQuote;
+    if (recQuoteText) recQuoteText.textContent = fixedQuote;
 }
 
 // Kelola ID Pelanggan PLN
@@ -363,7 +355,7 @@ function showReceiptModal(historyIndex) {
     document.getElementById('recNextPayer').textContent = record.nextPayer;
     document.getElementById('recTimestamp').textContent = 'Printed: ' + record.timestamp;
 
-    getRandomQuote(); // Pilih quote mutiara acak setiap modal dipanggil
+    applyFixedQuote(); // Selalu gunakan quote tetap
 
     const recHistoryTableBody = document.getElementById('recHistoryTableBody');
     recHistoryTableBody.innerHTML = '';
